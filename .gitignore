@@ -1,0 +1,173 @@
+
+# ==========================================
+# DESKTOP FILE MANAGEMENT SYSTEM
+# ==========================================
+
+# ------------------------------------------
+# 1. Environment variables and secrets
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ------------------------------------------
+# 2. Dependencies
+# ------------------------------------------
+node_modules/
+vendor/
+bower_components/
+
+# Python dependencies
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+pip-wheel-metadata/
+
+# ------------------------------------------
+# 3. Build and distribution files
+# ------------------------------------------
+build/
+dist/
+out/
+target/
+bin/
+obj/
+release/
+debug/
+*.exe
+*.msi
+*.app
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+
+# ------------------------------------------
+# 4. Java and JavaFX
+# ------------------------------------------
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+gradle-app.setting
+.gradle-cache/
+.mvn/timing.properties
+hs_err_pid*
+replay_pid*
+
+# ------------------------------------------
+# 5. JavaScript / React / Node.js
+# ------------------------------------------
+.next/
+.nuxt/
+.svelte-kit/
+.parcel-cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# ------------------------------------------
+# 6. Database files
+# ------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlitedb
+
+# Database backups
+*.bak
+*.dump
+*.backup
+
+# ------------------------------------------
+# 7. Application and system logs
+# ------------------------------------------
+logs/
+log/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ------------------------------------------
+# 8. Temporary files and caches
+# ------------------------------------------
+*.tmp
+*.temp
+*.swp
+*.swo
+*.old
+*.orig
+.cache/
+temp/
+tmp/
+
+# ------------------------------------------
+# 9. Uploaded and user-generated files
+# ------------------------------------------
+uploads/
+user_uploads/
+storage/
+generated/
+exports/
+
+# ------------------------------------------
+# 10. IDE and editors
+# ------------------------------------------
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-workspace
+*.sublime-project
+
+# ------------------------------------------
+# 11. Operating system files
+# ------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Trash-*/
+
+# ------------------------------------------
+# 12. Test and coverage reports
+# ------------------------------------------
+coverage/
+htmlcov/
+.nyc_output/
+test-results/
+playwright-report/
+junit.xml
+coverage.xml
+
+# ------------------------------------------
+# 13. Documentation temporary files
+# ------------------------------------------
+*.pdf.tmp
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# ------------------------------------------
+# 14. Application-specific local settings
+# ------------------------------------------
+local.properties
+config.local.*
+settings.local.*
