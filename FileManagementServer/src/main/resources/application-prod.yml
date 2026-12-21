@@ -1,0 +1,58 @@
+# Production Configuration - Uses environment variables
+server:
+  port: ${PORT:8443}
+  ssl:
+    enabled: false
+
+spring:
+  application:
+    name: FileManagementServer
+
+  # Cloud MySQL Database (set via environment variables)
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/file_management_system}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# JWT - USE A STRONG SECRET IN PRODUCTION!
+jwt:
+  secret: ${JWT_SECRET:ChangeThisToAVeryLongAndSecureRandomString_AtLeast256Bits!!}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# File Storage
+file:
+  storage:
+    base-path: ${FILE_STORAGE_PATH:./storage}
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.filemanagement.server: INFO
+    org.springframework.security: WARN
