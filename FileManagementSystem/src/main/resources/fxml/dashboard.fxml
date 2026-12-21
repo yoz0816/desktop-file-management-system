@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane fx:id="rootBorderPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.filemanagement.controller.DashboardController"
+            styleClass="root-container">
+
+    <!-- ============================================================
+         LEFT SIDEBAR — Matching Panel 3 of Design Reference
+         ============================================================ -->
+    <left>
+        <VBox spacing="10.0" prefWidth="230.0" minWidth="230.0" maxWidth="230.0"
+              styleClass="sidebar-container">
+
+            <!-- Brand Header: File Management System -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 4px 6px;">
+                <ImageView fitWidth="34" fitHeight="34" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/app-icon-48.png"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="1.0">
+                    <Label text="File Management" styleClass="brand-title" style="-fx-font-size: 14px; -fx-text-fill: #0f172a;"/>
+                    <Label text="System" styleClass="brand-title" style="-fx-font-size: 14px; -fx-text-fill: #2563eb;"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Navigation Links -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                        style="-fx-background-color: transparent; -fx-background: transparent;">
+                <VBox.vgrow>ALWAYS</VBox.vgrow>
+                <VBox spacing="3.0">
+                    <!-- Main Navigation matching screenshot -->
+                    <Button fx:id="navDashboard" text="🏠 Dashboard"
+                            onAction="#handleNavDashboard" maxWidth="Infinity"
+                            styleClass="btn-nav, btn-nav-active"/>
+                    <Button fx:id="navMyFiles" text="📁 My Files"
+                            onAction="#handleNavMyFiles" maxWidth="Infinity"
+                            styleClass="btn-nav"/>
+                    <Button fx:id="navShared" text="👥 Shared Files"
+                            onAction="#handleNavShared" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navFavorites" text="⭐ Favorites"
+                            onAction="#handleNavFavorites" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navRecent" text="🕒 Recent Files"
+                            onAction="#handleNavRecent" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navTrash" text="🗑 Trash"
+                            onAction="#handleNavTrash" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navStorage" text="📊 Storage Analysis"
+                            onAction="#handleNavStorage" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navSettings" text="👤 Profile &amp; Settings"
+                            onAction="#handleNavSettings" maxWidth="Infinity" styleClass="btn-nav"/>
+
+                    <Separator style="-fx-padding: 4px 0;"/>
+
+                    <!-- Categories -->
+                    <Label text="CATEGORIES" styleClass="dim-label" style="-fx-padding: 4px 6px;"/>
+                    <Button fx:id="navPdf" text="📑 PDF Files"
+                            onAction="#handleNavPdf" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navDocs" text="📄 Documents"
+                            onAction="#handleNavDocs" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navImages" text="🖼 Images"
+                            onAction="#handleNavImages" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navVideos" text="🎥 Videos"
+                            onAction="#handleNavVideos" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navSpreadsheets" text="📊 Spreadsheets"
+                            onAction="#handleNavSpreadsheets" maxWidth="Infinity" styleClass="btn-nav"/>
+
+                    <Separator fx:id="adminSectionSeparator" style="-fx-padding: 4px 0;"/>
+
+                    <!-- Admin / System Navigation -->
+                    <Label fx:id="adminSectionLabel" text="ADMINISTRATION" styleClass="dim-label" style="-fx-padding: 4px 6px;"/>
+                    <Button fx:id="navActivity" text="📜 Activity Logs"
+                            onAction="#handleNavActivity" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navUsers" text="👥 Users"
+                            onAction="#handleNavUsers" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navBackups" text="💾 Backups"
+                            onAction="#handleNavBackups" maxWidth="Infinity" styleClass="btn-nav"/>
+                    <Button fx:id="navHealth" text="⚡ Diagnostics"
+                            onAction="#handleNavHealth" maxWidth="Infinity" styleClass="btn-nav"/>
+                </VBox>
+            </ScrollPane>
+
+            <Separator/>
+
+            <!-- Storage Quota Bar -->
+            <VBox spacing="4.0" styleClass="card-box" style="-fx-padding: 8px 10px;">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Storage" styleClass="dim-label" style="-fx-font-size: 11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="quotaTextLabel" text="0 / 1 GB" styleClass="dim-label" style="-fx-font-size: 11px;"/>
+                </HBox>
+                <ProgressBar fx:id="quotaProgressBar" progress="0.15" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Sign Out / Logout matching screenshot -->
+            <Button text="🔒 Logout" onAction="#handleSignOut"
+                    maxWidth="Infinity" styleClass="btn-secondary"
+                    style="-fx-text-fill: #dc2626; -fx-font-weight: bold;"/>
+        </VBox>
+    </left>
+
+    <!-- ============================================================
+         CENTER — Responsive Layout & Views
+         ============================================================ -->
+    <center>
+        <VBox fx:id="mainContentContainer" spacing="10.0" styleClass="content-container">
+
+            <!-- ── TOP BAR: Title + Search + Notification Badge + User Avatar ── -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="topbar-container">
+                <!-- Current View Title & Breadcrumbs -->
+                <VBox minWidth="120.0">
+                    <HBox.hgrow>ALWAYS</HBox.hgrow>
+                    <Label fx:id="viewTitleLabel" text="Dashboard" styleClass="section-title" style="-fx-font-size: 16px;"/>
+                    <Label fx:id="currentPathLabel" text="Overview" styleClass="dim-label"/>
+                </VBox>
+
+                <!-- Search Field -->
+                <TextField fx:id="searchField" promptText="🔍 Search files..." prefWidth="180.0">
+                    <HBox.hgrow>ALWAYS</HBox.hgrow>
+                </TextField>
+
+                <!-- Tag Filter -->
+                <ComboBox fx:id="cmbTagFilter" promptText="🏷 All Tags" prefWidth="120.0"
+                          onAction="#handleTagFilterChanged"/>
+
+                <!-- Advanced Filter Toggle Button -->
+                <Button fx:id="btnToggleAdvancedFilter" text="⚡ Filters"
+                        onAction="#handleToggleAdvancedFilter" styleClass="btn-secondary"
+                        style="-fx-font-size: 12px; -fx-padding: 6px 12px;"/>
+
+                <!-- Tag Manager Button -->
+                <Button fx:id="btnManageAllTags" text="🏷 Tags"
+                        onAction="#handleOpenTagManager" styleClass="btn-secondary"
+                        style="-fx-font-size: 12px; -fx-padding: 6px 12px;"/>
+
+                <!-- Live WebRTC Communication Button -->
+                <Button fx:id="btnLiveChat" text="💬 Live P2P"
+                        onAction="#handleOpenLiveChat" styleClass="btn-secondary"
+                        style="-fx-font-size: 12px; -fx-padding: 6px 12px; -fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-weight: bold;"/>
+
+                <!-- Notifications Button with Badge -->
+                <StackPane alignment="TOP_RIGHT">
+                    <Button fx:id="btnNotifications" text="🔔"
+                            onAction="#handleShowNotifications" styleClass="btn-secondary"
+                            style="-fx-font-size: 12px; -fx-padding: 6px 10px;"/>
+                    <Label fx:id="notifBadgeLabel" text="0" visible="false" managed="false"
+                           style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 1px 4px; -fx-background-radius: 8px;"/>
+                </StackPane>
+
+                <!-- Top Right User Profile Badge (Click to open Profile) -->
+                <HBox alignment="CENTER_LEFT" spacing="8.0"
+                      onMouseClicked="#handleOpenProfile"
+                      styleClass="top-profile-badge">
+                    <StackPane prefWidth="28.0" prefHeight="28.0" minWidth="28.0" minHeight="28.0" maxWidth="28.0" maxHeight="28.0"
+                               style="-fx-background-color: #eff6ff; -fx-background-radius: 14px;">
+                        <Label fx:id="topProfileFallbackIcon" text="👤" style="-fx-font-size: 14px; -fx-text-fill: #2563eb;"/>
+                        <ImageView fx:id="topProfileAvatarView" fitWidth="28.0" fitHeight="28.0" preserveRatio="false" visible="false"/>
+                    </StackPane>
+                    <VBox spacing="1.0" alignment="CENTER_LEFT">
+                        <Label fx:id="topUserNameLabel" text="User Name"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                        <Label fx:id="topUserRoleBadge" text="ROLE"
+                               style="-fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #b45309;"/>
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <!-- ── ADVANCED FILTER PANEL (Collapsible) ── -->
+            <VBox fx:id="advancedFilterPanel" spacing="10.0" visible="false" managed="false" styleClass="filter-panel">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label text="⚡ Advanced Filters" styleClass="section-title" style="-fx-font-size: 13px; -fx-text-fill: #1e293b;"/>
+                    <Label text="• Filter by extension, size, date, and security" styleClass="dim-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnResetFilters" text="🔄 Reset Filters" onAction="#handleResetFilters"
+                            styleClass="btn-clear-history" style="-fx-padding: 4px 10px; -fx-font-size: 11px;"/>
+                    <Button text="✕" onAction="#handleCloseAdvancedFilter"
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-cursor: hand; -fx-font-size: 12px; -fx-padding: 0 4px;"/>
+                </HBox>
+                <FlowPane hgap="12.0" vgap="8.0" alignment="CENTER_LEFT">
+                    <!-- Extension / Format -->
+                    <VBox spacing="3.0">
+                        <Label text="FILE EXTENSION" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbExtFilter" promptText="All Extensions" prefWidth="135.0" onAction="#handleFilterChanged"/>
+                    </VBox>
+
+                    <!-- Size Range -->
+                    <VBox spacing="3.0">
+                        <Label text="FILE SIZE" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbSizeFilter" promptText="Any Size" prefWidth="135.0" onAction="#handleFilterChanged"/>
+                    </VBox>
+
+                    <!-- Date Modified -->
+                    <VBox spacing="3.0">
+                        <Label text="DATE MODIFIED" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbDateFilter" promptText="Any Time" prefWidth="130.0" onAction="#handleDateFilterChanged"/>
+                    </VBox>
+
+                    <!-- Custom Date Range pickers (shown when Custom Range is selected) -->
+                    <HBox fx:id="customDateRangeBox" spacing="6.0" alignment="BOTTOM_LEFT" visible="false" managed="false">
+                        <VBox spacing="3.0">
+                            <Label text="FROM DATE" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                            <DatePicker fx:id="dpStartDate" promptText="Start Date" prefWidth="120.0" onAction="#handleFilterChanged"/>
+                        </VBox>
+                        <VBox spacing="3.0">
+                            <Label text="TO DATE" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                            <DatePicker fx:id="dpEndDate" promptText="End Date" prefWidth="120.0" onAction="#handleFilterChanged"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Security / Encryption -->
+                    <VBox spacing="3.0">
+                        <Label text="SECURITY" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbSecurityFilter" promptText="All Security" prefWidth="130.0" onAction="#handleFilterChanged"/>
+                    </VBox>
+
+                    <!-- Sort By -->
+                    <VBox spacing="3.0">
+                        <Label text="SORT BY" styleClass="dim-label" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbSortFilter" promptText="Default Sort" prefWidth="140.0" onAction="#handleSortFilterChanged"/>
+                    </VBox>
+                </FlowPane>
+            </VBox>
+
+            <!-- ── ACTIVE FILTER CHIPS RIBBON ── -->
+            <FlowPane fx:id="activeFilterChipsPane" hgap="6.0" vgap="4.0" alignment="CENTER_LEFT"
+                      visible="false" managed="false" style="-fx-padding: 2px 2px;"/>
+
+            <!-- ── ACTION TOOLBAR (Visible when browsing files) ── -->
+            <FlowPane fx:id="actionToolbar" hgap="6.0" vgap="6.0" alignment="CENTER_LEFT"
+                      visible="false" managed="false"
+                      style="-fx-background-color: #ffffff; -fx-background-radius: 8px;
+                             -fx-border-color: #e2e8f0; -fx-border-radius: 8px;
+                             -fx-border-width: 1px; -fx-padding: 6px 10px;">
+
+                <Button fx:id="btnUpload" text="⬆ Upload" onAction="#handleUploadFile" styleClass="btn-success, btn-action"/>
+                <Button fx:id="btnNewFolder" text="📁 Folder" onAction="#handleNewFolder" styleClass="btn-primary, btn-action"/>
+                <Button fx:id="btnDownload" text="⬇ Download" onAction="#handleDownloadSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnFavorite" text="⭐ Favorite" onAction="#handleToggleFavoriteSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnManageTags" text="🏷 Tags" onAction="#handleManageTagsSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnPreview" text="👁 Preview" onAction="#handlePreviewSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnRename" text="✏ Rename" onAction="#handleRenameSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnShare" text="🔗 Share" onAction="#handleShareSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnVersions" text="🕒 Versions" onAction="#handleVersionHistory" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnZip" text="📦 Zip" onAction="#handleZipExport" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnEncrypt" text="🔐 Encrypt" onAction="#handleEncryptSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnDecrypt" text="🔓 Decrypt" onAction="#handleDecryptSelected" styleClass="btn-secondary, btn-action"/>
+                <Button fx:id="btnDelete" text="🗑 Delete" onAction="#handleDeleteSelected" styleClass="btn-danger, btn-action"/>
+            </FlowPane>
+
+            <!-- Status / Notification Banner matching screenshot -->
+            <HBox fx:id="statusBannerBox" alignment="CENTER_LEFT" spacing="10.0" visible="false" managed="false"
+                  style="-fx-background-color: #ecfdf5; -fx-border-color: #a7f3d0; -fx-border-radius: 8px;
+                         -fx-background-radius: 8px; -fx-border-width: 1px; -fx-padding: 10px 16px;">
+                <Label fx:id="statusBannerIcon" text="✔" style="-fx-text-fill: #059669; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label fx:id="statusBanner" text="" HBox.hgrow="ALWAYS" style="-fx-text-fill: #065f46; -fx-font-weight: 500; -fx-font-size: 13px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="✕" onAction="#handleDismissStatus"
+                        style="-fx-background-color: transparent; -fx-text-fill: #059669; -fx-cursor: hand; -fx-font-size: 13px; -fx-padding: 0 4px;"/>
+            </HBox>
+
+            <!-- ── VIEWS CONTAINER ── -->
+            <StackPane>
+                <VBox.vgrow>ALWAYS</VBox.vgrow>
+
+                <!-- ============================================================
+                     VIEW 0: Main Dashboard (Matching Panel 3 in User Screenshot)
+                     ============================================================ -->
+                <VBox fx:id="dashboardView" spacing="10.0">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0;">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <VBox spacing="14.0" style="-fx-padding: 0 4px 10px 0;">
+                            <!-- Top 3 Stat Cards -->
+                            <HBox spacing="14.0">
+                                <!-- 1. Total Files (Blue Card) -->
+                                <HBox spacing="14.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" styleClass="stat-card-blue">
+                                    <Label text="📄" style="-fx-font-size: 34px;"/>
+                                    <VBox spacing="2.0">
+                                        <Label text="Total Files" styleClass="stat-card-title"/>
+                                        <Label fx:id="dashTotalFilesLabel" text="0" styleClass="stat-card-value"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- 2. Total Folders (Green Card) -->
+                                <HBox spacing="14.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" styleClass="stat-card-green">
+                                    <Label text="📁" style="-fx-font-size: 34px;"/>
+                                    <VBox spacing="2.0">
+                                        <Label text="Total Folders" styleClass="stat-card-title"/>
+                                        <Label fx:id="dashTotalFoldersLabel" text="0" styleClass="stat-card-value"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- 3. Storage Used (Purple Card) -->
+                                <HBox spacing="14.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" styleClass="stat-card-purple">
+                                    <Label text="🗄️" style="-fx-font-size: 34px;"/>
+                                    <VBox spacing="2.0">
+                                        <Label text="Storage Used" styleClass="stat-card-title"/>
+                                        <Label fx:id="dashStorageUsedLabel" text="0 B / 1 GB" styleClass="stat-card-value" style="-fx-font-size: 20px;"/>
+                                    </VBox>
+                                </HBox>
+                            </HBox>
+
+                            <!-- Quick Actions -->
+                            <VBox spacing="8.0">
+                                <Label text="Quick Actions" styleClass="section-title"/>
+                                <HBox spacing="12.0">
+                                    <!-- Upload File -->
+                                    <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" onMouseClicked="#handleQuickUpload" styleClass="quick-action-card">
+                                        <Label text="⬆" style="-fx-font-size: 24px; -fx-text-fill: #2563eb;"/>
+                                        <Label text="Upload File" styleClass="quick-action-label"/>
+                                    </VBox>
+                                    <!-- New Folder -->
+                                    <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" onMouseClicked="#handleQuickNewFolder" styleClass="quick-action-card">
+                                        <Label text="📁" style="-fx-font-size: 24px; -fx-text-fill: #f59e0b;"/>
+                                        <Label text="New Folder" styleClass="quick-action-label"/>
+                                    </VBox>
+                                    <!-- Search -->
+                                    <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" onMouseClicked="#handleQuickSearch" styleClass="quick-action-card">
+                                        <Label text="🔍" style="-fx-font-size: 24px; -fx-text-fill: #14b8a6;"/>
+                                        <Label text="Search" styleClass="quick-action-label"/>
+                                    </VBox>
+                                    <!-- Shared Files -->
+                                    <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" onMouseClicked="#handleQuickShared" styleClass="quick-action-card">
+                                        <Label text="👥" style="-fx-font-size: 24px; -fx-text-fill: #3b82f6;"/>
+                                        <Label text="Shared Files" styleClass="quick-action-label"/>
+                                    </VBox>
+                                    <!-- Trash -->
+                                    <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" onMouseClicked="#handleQuickTrash" styleClass="quick-action-card">
+                                        <Label text="🗑" style="-fx-font-size: 24px; -fx-text-fill: #ef4444;"/>
+                                        <Label text="Trash" styleClass="quick-action-label"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Bottom Two-Column Split: Recent Files (Left) & Recent Activities (Right) -->
+                            <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+                                <!-- Recent Files Table -->
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS" styleClass="card-box" style="-fx-padding: 14px;">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="Recent Files" styleClass="section-title"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="View All" onAction="#handleNavRecent" styleClass="btn-secondary" style="-fx-font-size: 11px; -fx-padding: 3px 8px;"/>
+                                    </HBox>
+                                    <TableView fx:id="dashRecentTable" VBox.vgrow="ALWAYS" prefHeight="220.0">
+                                        <columnResizePolicy>
+                                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                        </columnResizePolicy>
+                                        <columns>
+                                            <TableColumn fx:id="colDashName" text="Name" prefWidth="180.0"/>
+                                            <TableColumn fx:id="colDashType" text="Type" prefWidth="90.0" maxWidth="110.0"/>
+                                            <TableColumn fx:id="colDashModified" text="Modified" prefWidth="110.0"/>
+                                        </columns>
+                                        <placeholder>
+                                            <Label text="No recent files yet." styleClass="info-label"/>
+                                        </placeholder>
+                                    </TableView>
+                                </VBox>
+
+                                <!-- Recent Activities List -->
+                                <VBox spacing="8.0" HBox.hgrow="ALWAYS" styleClass="card-box" style="-fx-padding: 14px;">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="Recent Activities" styleClass="section-title"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnDashViewAllActivities" text="View All" onAction="#handleNavActivity" styleClass="btn-secondary" style="-fx-font-size: 11px; -fx-padding: 3px 8px;"/>
+                                    </HBox>
+                                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS"
+                                                style="-fx-background-color: transparent; -fx-background: transparent;" prefHeight="220.0">
+                                        <VBox fx:id="dashActivitiesContainer" spacing="6.0"/>
+                                    </ScrollPane>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 1: Files & Folders TableView
+                     ============================================================ -->
+                <VBox fx:id="filesView" spacing="6.0" visible="false" managed="false">
+                    <TableView fx:id="filesTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colStar" text="★" prefWidth="45.0" minWidth="40.0" maxWidth="50.0"/>
+                            <TableColumn fx:id="colName" text="Name" prefWidth="220.0" minWidth="130.0"/>
+                            <TableColumn fx:id="colTags" text="Tags" prefWidth="130.0" minWidth="90.0" maxWidth="180.0"/>
+                            <TableColumn fx:id="colCategory" text="Category" prefWidth="90.0" minWidth="70.0" maxWidth="120.0"/>
+                            <TableColumn fx:id="colSize" text="Size" prefWidth="80.0" minWidth="60.0" maxWidth="100.0"/>
+                            <TableColumn fx:id="colOwner" text="Owner" prefWidth="100.0" minWidth="80.0" maxWidth="130.0"/>
+                            <TableColumn fx:id="colModified" text="Last Modified" prefWidth="130.0" minWidth="100.0"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No files or folders here. Click 'Upload' or 'Folder' to get started." styleClass="info-label"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 2: Recently Accessed Files View
+                     ============================================================ -->
+                <VBox fx:id="recentView" spacing="10.0" visible="false" managed="false">
+                    <HBox spacing="12.0" alignment="CENTER_LEFT" style="-fx-padding: 0 0 4px 0;">
+                        <VBox spacing="2.0">
+                            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                <Label text="🕒" style="-fx-font-size: 18px; -fx-text-fill: #2563eb;"/>
+                                <Label text="Recently Accessed Files" styleClass="section-title" style="-fx-font-size: 18px;"/>
+                            </HBox>
+                            <Label text="Files you have recently opened, downloaded or modified." styleClass="header-subtitle"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="⬇ Download" onAction="#handleDownloadRecentSelected" styleClass="btn-download-action"/>
+                        <Button text="👁 Preview" onAction="#handlePreviewRecentSelected" styleClass="btn-glass"/>
+                        <Button text="🗑 Clear History" onAction="#handleClearRecentHistory" styleClass="btn-clear-history"/>
+                    </HBox>
+                    <TableView fx:id="recentTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colRecentName" text="File Name ⇅" prefWidth="250.0" minWidth="150.0"/>
+                            <TableColumn fx:id="colRecentAction" text="Action ⇅" prefWidth="130.0" minWidth="100.0" maxWidth="160.0"/>
+                            <TableColumn fx:id="colRecentCategory" text="Category ⇅" prefWidth="110.0" minWidth="85.0" maxWidth="140.0"/>
+                            <TableColumn fx:id="colRecentSize" text="Size ⇅" prefWidth="85.0" minWidth="65.0" maxWidth="110.0"/>
+                            <TableColumn fx:id="colRecentTime" text="Accessed At ⇅" prefWidth="150.0" minWidth="120.0"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No recent files recorded yet. Files you preview, download, or edit will appear here." styleClass="info-label"/>
+                        </placeholder>
+                    </TableView>
+                    <!-- Bottom Table Stats & Pagination matching screenshot -->
+                    <HBox alignment="CENTER_LEFT" style="-fx-padding: 4px 2px 0 2px;">
+                        <Label fx:id="recentCountLabel" text="Showing recent files" styleClass="dim-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="4.0" alignment="CENTER_RIGHT">
+                            <Button text="‹" styleClass="btn-secondary" style="-fx-padding: 2px 8px; -fx-font-size: 11px;"/>
+                            <Button text="1" styleClass="btn-primary" style="-fx-padding: 2px 8px; -fx-font-size: 11px;"/>
+                            <Button text="2" styleClass="btn-secondary" style="-fx-padding: 2px 8px; -fx-font-size: 11px;"/>
+                            <Button text="›" styleClass="btn-secondary" style="-fx-padding: 2px 8px; -fx-font-size: 11px;"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 3: Recycle Bin
+                     ============================================================ -->
+                <VBox fx:id="trashView" spacing="8.0" visible="false" managed="false">
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Label text="Recycle Bin" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="♻ Restore" onAction="#handleRestoreTrash" styleClass="btn-success"/>
+                        <Button text="❌ Delete Permanently" onAction="#handleDeletePermanentTrash" styleClass="btn-danger"/>
+                    </HBox>
+                    <TableView fx:id="trashTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colTrashType" text="Type" prefWidth="70.0" minWidth="60.0"/>
+                            <TableColumn fx:id="colTrashName" text="Name" prefWidth="260.0" minWidth="140.0"/>
+                            <TableColumn fx:id="colTrashPath" text="Location" prefWidth="220.0" minWidth="120.0"/>
+                            <TableColumn fx:id="colTrashDeletedBy" text="Deleted By" prefWidth="110.0" minWidth="90.0"/>
+                            <TableColumn fx:id="colTrashDate" text="Deleted At" prefWidth="150.0" minWidth="110.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 4: Activity Logs
+                     ============================================================ -->
+                <VBox fx:id="activityView" spacing="8.0" visible="false" managed="false">
+                    <HBox spacing="12.0" alignment="CENTER_LEFT">
+                        <Label text="System &amp; User Activity Logs" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <CheckBox fx:id="chkAllowManagersActivity" text="🔓 Allow Managers to View Activity Logs"
+                                  onAction="#handleToggleManagersActivity" visible="false" managed="false"
+                                  style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <Button text="🔄 Refresh Logs" onAction="#handleRefresh" styleClass="btn-secondary"/>
+                    </HBox>
+                    <TableView fx:id="activityTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colLogTime" text="Timestamp" prefWidth="150.0" minWidth="120.0"/>
+                            <TableColumn fx:id="colLogUser" text="User" prefWidth="100.0" minWidth="80.0"/>
+                            <TableColumn fx:id="colLogAction" text="Action" prefWidth="110.0" minWidth="90.0"/>
+                            <TableColumn fx:id="colLogTargetType" text="Target" prefWidth="90.0" minWidth="70.0"/>
+                            <TableColumn fx:id="colLogTargetName" text="Target Name" prefWidth="180.0" minWidth="120.0"/>
+                            <TableColumn fx:id="colLogDetails" text="Details" prefWidth="240.0" minWidth="150.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 5: User Management (Admin)
+                     ============================================================ -->
+                <VBox fx:id="usersView" spacing="8.0" visible="false" managed="false">
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Label text="User Accounts" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <CheckBox fx:id="chkUsersAllowManagersActivity" text="📜 Allow Managers: Activity Logs"
+                                  onAction="#handleToggleManagersActivity" visible="false" managed="false"
+                                  style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <Button text="➕ New User" onAction="#handleAddUser" styleClass="btn-primary"/>
+                        <Button text="📷 Upload Photo" onAction="#handleUploadUserAvatar" styleClass="btn-secondary"/>
+                        <Button text="⚡ Toggle Status" onAction="#handleToggleUserStatus" styleClass="btn-secondary"/>
+                        <Button text="🔑 Reset Password" onAction="#handleResetPassword" styleClass="btn-secondary"/>
+                    </HBox>
+                    <TableView fx:id="usersTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colUserId" text="ID" prefWidth="50.0" minWidth="40.0" maxWidth="60.0"/>
+                            <TableColumn fx:id="colUserAvatar" text="Photo" prefWidth="85.0" minWidth="70.0"/>
+                            <TableColumn fx:id="colUserUsername" text="Username" prefWidth="130.0" minWidth="100.0"/>
+                            <TableColumn fx:id="colUserFullName" text="Full Name" prefWidth="150.0" minWidth="110.0"/>
+                            <TableColumn fx:id="colUserEmail" text="Email" prefWidth="180.0" minWidth="130.0"/>
+                            <TableColumn fx:id="colUserRole" text="Role" prefWidth="100.0" minWidth="80.0"/>
+                            <TableColumn fx:id="colUserStatus" text="Status" prefWidth="90.0" minWidth="70.0"/>
+                            <TableColumn fx:id="colUserStorage" text="Storage (Used / Quota)" prefWidth="170.0" minWidth="130.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 6: Database Backups (Admin)
+                     ============================================================ -->
+                <VBox fx:id="backupsView" spacing="8.0" visible="false" managed="false">
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Label text="Database Backups" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="💾 Create Backup" onAction="#handleCreateBackup" styleClass="btn-primary"/>
+                    </HBox>
+                    <TableView fx:id="backupsTable">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="colBackupName" text="Backup File" prefWidth="250.0" minWidth="160.0"/>
+                            <TableColumn fx:id="colBackupType" text="Type" prefWidth="90.0" minWidth="70.0"/>
+                            <TableColumn fx:id="colBackupSize" text="Size" prefWidth="100.0" minWidth="80.0"/>
+                            <TableColumn fx:id="colBackupStatus" text="Status" prefWidth="100.0" minWidth="80.0"/>
+                            <TableColumn fx:id="colBackupCreatedBy" text="Created By" prefWidth="110.0" minWidth="90.0"/>
+                            <TableColumn fx:id="colBackupDate" text="Date Created" prefWidth="150.0" minWidth="110.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 7: System Diagnostics
+                     ============================================================ -->
+                <VBox fx:id="healthView" spacing="8.0" visible="false" managed="false">
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Label text="System Diagnostics &amp; Health" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="⚡ Refresh" onAction="#handleRefreshHealth" styleClass="btn-primary"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <VBox spacing="12.0">
+                            <HBox spacing="12.0">
+                                <VBox spacing="8.0" styleClass="card-box" HBox.hgrow="ALWAYS">
+                                    <Label text="☕ Java VM &amp; Host" styleClass="header-subtitle" style="-fx-font-weight: bold;"/>
+                                    <Label fx:id="healthJvmMemoryLabel" text="Heap Memory: -" styleClass="info-label"/>
+                                    <Label fx:id="healthJavaVersionLabel" text="Java Version: -" styleClass="info-label"/>
+                                    <Label fx:id="healthOsLabel" text="OS: -" styleClass="info-label"/>
+                                </VBox>
+                                <VBox spacing="8.0" styleClass="card-box" HBox.hgrow="ALWAYS">
+                                    <Label text="💾 Storage &amp; Database" styleClass="header-subtitle" style="-fx-font-weight: bold;"/>
+                                    <Label fx:id="healthDiskLabel" text="Disk: -" styleClass="info-label"/>
+                                    <Label fx:id="healthActiveDbLabel" text="MySQL: -" styleClass="info-label"/>
+                                    <Label fx:id="healthDbLatencyLabel" text="Latency: -" styleClass="info-label"/>
+                                </VBox>
+                            </HBox>
+                            <VBox spacing="6.0" styleClass="card-box">
+                                <Label text="📊 Database Statistics" styleClass="header-subtitle" style="-fx-font-weight: bold;"/>
+                                <Label fx:id="healthCountsLabel" text="Users: - | Files: - | Folders: - | Backups: - | Audit: -" styleClass="info-label"/>
+                                <Label fx:id="healthCategoryLabel" text="Categories: -" styleClass="dim-label"/>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 8: Storage Analysis (Matching Sidebar in Screenshot)
+                     ============================================================ -->
+                <VBox fx:id="storageView" spacing="12.0" visible="false" managed="false">
+                    <Label text="📊 Storage Usage &amp; Quota Breakdown" styleClass="section-title"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <VBox spacing="12.0" styleClass="card-box" style="-fx-padding: 16px;">
+                            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                <VBox HBox.hgrow="ALWAYS" spacing="4.0">
+                                    <Label text="Overall Quota Utilization" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+                                    <ProgressBar fx:id="storageAnalysisProgressBar" progress="0.25" maxWidth="Infinity" prefHeight="12.0"/>
+                                </VBox>
+                                <Label fx:id="storageAnalysisQuotaLabel" text="0 B used of 1 GB" style="-fx-font-size: 13px; -fx-text-fill: #2563eb; -fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <Separator/>
+
+                            <Label text="Breakdown by File Category" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+
+                            <!-- Dynamic category breakdown container -->
+                            <VBox fx:id="categoryBreakdownContainer" spacing="10.0"/>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- ============================================================
+                     VIEW 9: Settings (Matching Sidebar in Screenshot)
+                     ============================================================ -->
+                <VBox fx:id="settingsView" spacing="12.0" visible="false" managed="false">
+                    <Label text="⚙ Account &amp; Security Settings" styleClass="section-title"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox.vgrow>ALWAYS</VBox.vgrow>
+                        <VBox spacing="14.0">
+                            <!-- User Profile Overview Card -->
+                            <VBox spacing="14.0" styleClass="card-box" style="-fx-padding: 20px;">
+                                <HBox spacing="16.0" alignment="CENTER_LEFT">
+                                    <StackPane prefWidth="72.0" prefHeight="72.0" minWidth="72.0" minHeight="72.0" maxWidth="72.0" maxHeight="72.0"
+                                               style="-fx-background-color: #eff6ff; -fx-background-radius: 36px; -fx-border-color: #3b82f6; -fx-border-radius: 36px; -fx-border-width: 2px;">
+                                        <Label fx:id="profileAvatarFallback" text="👤" style="-fx-font-size: 32px;"/>
+                                        <ImageView fx:id="profileAvatarView" fitWidth="68.0" fitHeight="68.0" preserveRatio="false" visible="false"/>
+                                    </StackPane>
+                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                            <Label fx:id="profileFullNameLabel" text="Full Name" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                                            <Label fx:id="profileRoleBadge" text="ROLE" styleClass="role-badge-user"/>
+                                        </HBox>
+                                        <HBox spacing="16.0" alignment="CENTER_LEFT">
+                                            <Label fx:id="profileUsernameLabel" text="@username" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                            <Label fx:id="profileEmailLabel" text="email@domain.com" style="-fx-font-size: 12px; -fx-text-fill: #2563eb;"/>
+                                        </HBox>
+                                    </VBox>
+                                    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                                        <Button text="📷 Upload Photo" onAction="#handleUploadMyAvatar" styleClass="btn-primary"/>
+                                        <Button fx:id="btnRemoveMyAvatar" text="🗑 Remove" onAction="#handleRemoveMyAvatar" styleClass="btn-secondary"/>
+                                    </HBox>
+                                </HBox>
+
+                                <Separator/>
+
+                                <GridPane hgap="24.0" vgap="10.0">
+                                    <Label text="Account Status:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="dim-label"/>
+                                    <Label fx:id="profileStatusLabel" text="ACTIVE" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-text-fill: #059669; -fx-font-weight: bold;"/>
+
+                                    <Label text="Storage Allocated:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="dim-label"/>
+                                    <Label fx:id="profileQuotaLabel" text="5.00 GB" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-text-fill: #0f172a; -fx-font-weight: bold;"/>
+
+                                    <Label text="Storage Used:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="dim-label"/>
+                                    <Label fx:id="profileUsedLabel" text="57.46 MB" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #2563eb; -fx-font-weight: bold;"/>
+                                </GridPane>
+                            </VBox>
+
+                            <!-- Theme & Appearance Background Settings Card -->
+                            <VBox spacing="12.0" styleClass="card-box" style="-fx-padding: 18px;">
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <Label text="🎨" style="-fx-font-size: 20px;"/>
+                                    <VBox spacing="2.0">
+                                        <Label text="Appearance &amp; Background Theme" styleClass="section-title" style="-fx-font-size: 15px;"/>
+                                        <Label text="Switch between light and dark modes or customize your background color." styleClass="header-subtitle"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Separator/>
+
+                                <!-- Preset Theme Buttons -->
+                                <VBox spacing="8.0">
+                                    <Label text="Theme Mode:" styleClass="info-label" style="-fx-font-weight: bold;"/>
+                                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                        <Button fx:id="btnThemeLight" text="☀️ Clean Light Mode" onAction="#handleSetThemeLight"
+                                                styleClass="btn-secondary" style="-fx-font-weight: bold; -fx-padding: 7px 14px; -fx-cursor: hand;"/>
+                                        <Button fx:id="btnThemeDark" text="🌙 Midnight Dark Mode" onAction="#handleSetThemeDark"
+                                                styleClass="btn-secondary" style="-fx-font-weight: bold; -fx-padding: 7px 14px; -fx-cursor: hand;"/>
+                                        <Button fx:id="btnThemeSlate" text="💻 Cool Slate Mode" onAction="#handleSetThemeSlate"
+                                                styleClass="btn-secondary" style="-fx-font-weight: bold; -fx-padding: 7px 14px; -fx-cursor: hand;"/>
+                                    </HBox>
+                                </VBox>
+
+                                <!-- Custom Background Color -->
+                                <VBox spacing="8.0" style="-fx-padding: 4px 0 0 0;">
+                                    <Label text="Custom Background Color:" styleClass="info-label" style="-fx-font-weight: bold;"/>
+                                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                        <ColorPicker fx:id="themeBgColorPicker" onAction="#handleCustomBgColorChanged" prefWidth="125.0"/>
+                                        <Button text="Apply Color" onAction="#handleApplyCustomBgColor" styleClass="btn-primary" style="-fx-padding: 6px 14px;"/>
+                                        <Button text="Reset Default" onAction="#handleResetThemeDefault" styleClass="btn-secondary" style="-fx-padding: 6px 14px;"/>
+                                        <Label fx:id="themeStatusLabel" text="" styleClass="status-badge"/>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+
+                            <!-- Change Password Card -->
+                            <VBox spacing="10.0" styleClass="card-box" style="-fx-padding: 16px;">
+                                <Label text="Change Password" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;"/>
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <Label text="Current Password:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="info-label"/>
+                                    <PasswordField fx:id="settingsCurrentPass" promptText="Enter current password" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250.0"/>
+
+                                    <Label text="New Password:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="info-label"/>
+                                    <PasswordField fx:id="settingsNewPass" promptText="Enter new password (min 6 chars)" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250.0"/>
+
+                                    <Label text="Confirm Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="info-label"/>
+                                    <PasswordField fx:id="settingsConfirmPass" promptText="Confirm new password" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250.0"/>
+                                </GridPane>
+                                <Button text="Update Password" onAction="#handleSettingsUpdatePassword" styleClass="btn-primary" style="-fx-padding: 6px 14px;"/>
+                            </VBox>
+
+                            <!-- User Login History (from Panel 5 in screenshot) -->
+                            <VBox spacing="8.0" styleClass="card-box" style="-fx-padding: 16px;">
+                                <Label text="Your Recent Login Sessions" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;"/>
+                                <TableView fx:id="loginHistoryTable" prefHeight="160.0">
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                    </columnResizePolicy>
+                                    <columns>
+                                        <TableColumn fx:id="colLhTime" text="Login Time" prefWidth="160.0"/>
+                                        <TableColumn fx:id="colLhStatus" text="Status" prefWidth="90.0"/>
+                                        <TableColumn fx:id="colLhIp" text="IP Address" prefWidth="120.0"/>
+                                        <TableColumn fx:id="colLhDuration" text="Session Duration" prefWidth="130.0"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+            </StackPane>
+
+            <!-- Bottom Status Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label fx:id="itemCountLabel" text="Loading..." styleClass="dim-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="🟢 MySQL 8.0 Live" styleClass="status-badge"/>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

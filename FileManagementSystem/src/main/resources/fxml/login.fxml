@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.filemanagement.controller.LoginController"
+      prefWidth="960.0" prefHeight="620.0"
+      styleClass="login-root-container">
+
+    <!-- ============================================================
+         LEFT PANEL — Dark Teal Brand Hero Section
+         ============================================================ -->
+    <StackPane prefWidth="420.0" minWidth="380.0" styleClass="login-hero-panel">
+        <HBox.hgrow>ALWAYS</HBox.hgrow>
+
+        <!-- Background teal decorative curve (bottom-right arc) -->
+        <StackPane styleClass="login-curve-br" mouseTransparent="true"
+                   maxWidth="260.0" maxHeight="260.0"
+                   StackPane.alignment="BOTTOM_RIGHT"/>
+
+        <!-- Lighter arc top-left -->
+        <StackPane styleClass="login-curve-tl" mouseTransparent="true"
+                   maxWidth="180.0" maxHeight="180.0"
+                   StackPane.alignment="TOP_LEFT"/>
+
+        <!-- Main content over the curves -->
+        <VBox alignment="CENTER" spacing="14.0">
+            <padding>
+                <Insets top="30.0" right="36.0" bottom="28.0" left="36.0"/>
+            </padding>
+
+            <!-- Cloud Upload Illustration -->
+            <StackPane>
+                <VBox alignment="CENTER" spacing="0.0">
+                    <!-- Upload arrow on top of cloud -->
+                    <Label text="⬆" styleClass="login-upload-arrow-icon"/>
+                    <Label text="☁" styleClass="login-cloud-big-icon"/>
+                </VBox>
+            </StackPane>
+
+            <!-- Folder + Documents + Magnifier illustration -->
+            <HBox alignment="CENTER" spacing="0.0">
+                <StackPane>
+                    <!-- Big yellow folder -->
+                    <Label text="📁" styleClass="login-folder-big"/>
+                    <!-- Magnifying glass overlaid bottom-right -->
+                    <Label text="🔍" styleClass="login-magnifier-icon"
+                           StackPane.alignment="BOTTOM_RIGHT"
+                           translateX="22.0" translateY="8.0"/>
+                </StackPane>
+            </HBox>
+
+            <!-- Brand Name: "File\nManagement\nSystem" -->
+            <VBox alignment="CENTER_LEFT" spacing="0.0">
+                <padding>
+                    <Insets left="4.0"/>
+                </padding>
+                <Label text="File" styleClass="login-brand-title-white"/>
+                <Label text="Management" styleClass="login-brand-title-white"/>
+                <Label text="System" styleClass="login-brand-title-gold"/>
+            </VBox>
+
+            <!-- Horizontal divider line -->
+            <HBox maxWidth="260.0" alignment="CENTER_LEFT">
+                <padding><Insets left="4.0"/></padding>
+                <Region prefHeight="2.0" HBox.hgrow="ALWAYS" styleClass="login-brand-divider"/>
+            </HBox>
+
+            <!-- Tagline -->
+            <VBox alignment="CENTER_LEFT" spacing="2.0">
+                <padding>
+                    <Insets left="4.0"/>
+                </padding>
+                <Label text="Organize  •  Store  •  Access  •  Share" styleClass="login-tagline"/>
+                <Label text="Your Files, Our Priority" styleClass="login-motto"/>
+            </VBox>
+
+        </VBox>
+    </StackPane>
+
+    <!-- ============================================================
+         RIGHT PANEL — Clean White Login / Register Form
+         ============================================================ -->
+    <VBox alignment="CENTER" spacing="10.0" prefWidth="540.0" minWidth="460.0"
+          styleClass="login-form-panel">
+        <HBox.hgrow>ALWAYS</HBox.hgrow>
+        <padding>
+            <Insets top="28.0" right="52.0" bottom="28.0" left="52.0"/>
+        </padding>
+
+        <!-- Welcome Header: yellow folder icon centered above title -->
+        <VBox alignment="CENTER" spacing="4.0">
+            <Label text="📂" styleClass="login-welcome-folder-icon"/>
+            <Label fx:id="formTitleLabel" text="Welcome Back!" styleClass="login-welcome-title"/>
+            <Label fx:id="formSubtitleLabel" text="Please login to continue" styleClass="login-welcome-subtitle"/>
+        </VBox>
+
+        <!-- Thin separator line -->
+        <Separator maxWidth="360.0" styleClass="login-top-separator"/>
+
+        <Region prefHeight="2.0"/>
+
+        <!-- Notification Banner -->
+        <Label fx:id="alertLabel" text="" visible="false" managed="false" maxWidth="380.0"
+               alignment="CENTER" wrapText="true"/>
+
+        <!-- Form Input Container -->
+        <VBox spacing="11.0" maxWidth="380.0">
+
+            <!-- Full Name (Only for Registration) -->
+            <VBox fx:id="fullNameBox" spacing="4.0" visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" styleClass="login-input-box">
+                    <Label text="👤" styleClass="login-input-icon"/>
+                    <TextField fx:id="fullNameField" promptText="Full Name" HBox.hgrow="ALWAYS"
+                               styleClass="login-input-field"/>
+                </HBox>
+            </VBox>
+
+            <!-- Email (Only for Registration) -->
+            <VBox fx:id="emailBox" spacing="4.0" visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" styleClass="login-input-box">
+                    <Label text="✉" styleClass="login-input-icon"/>
+                    <TextField fx:id="emailField" promptText="Email Address" HBox.hgrow="ALWAYS"
+                               styleClass="login-input-field"/>
+                </HBox>
+            </VBox>
+
+            <!-- Username Field -->
+            <HBox alignment="CENTER_LEFT" styleClass="login-input-box">
+                <Label text="👤" styleClass="login-input-icon"/>
+                <TextField fx:id="usernameField" promptText="Username" HBox.hgrow="ALWAYS"
+                           styleClass="login-input-field"/>
+            </HBox>
+
+            <!-- Password Field -->
+            <HBox alignment="CENTER_LEFT" styleClass="login-input-box">
+                <Label text="🔒" styleClass="login-input-icon"/>
+                <PasswordField fx:id="passwordField" promptText="Password" HBox.hgrow="ALWAYS"
+                               styleClass="login-input-field"/>
+                <TextField fx:id="passwordTextField" promptText="Password" visible="false" managed="false"
+                           HBox.hgrow="ALWAYS" styleClass="login-input-field"/>
+                <Button fx:id="btnTogglePassword" text="👁" onAction="#handleTogglePassword"
+                        styleClass="login-toggle-pwd-btn"/>
+            </HBox>
+
+            <!-- Remember Me and Forgot Password Row -->
+            <HBox fx:id="rememberForgotBox" alignment="CENTER_LEFT" spacing="6.0">
+                <CheckBox fx:id="rememberMeCheckBox" text="Remember Me" styleClass="login-remember-cb"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Forgot Password?" onAction="#handleForgotPassword" styleClass="login-forgot-link"/>
+            </HBox>
+
+            <!-- Login Button (teal, full-width) -->
+            <Button fx:id="submitButton" text="🔑   Login" onAction="#handleSubmit"
+                    maxWidth="Infinity" prefHeight="46.0" styleClass="login-submit-btn"/>
+
+            <!-- OR Divider -->
+            <HBox alignment="CENTER" spacing="10.0">
+                <padding><Insets top="1.0" bottom="1.0"/></padding>
+                <Separator HBox.hgrow="ALWAYS" styleClass="login-or-sep"/>
+                <Label text="OR" styleClass="login-or-label"/>
+                <Separator HBox.hgrow="ALWAYS" styleClass="login-or-sep"/>
+            </HBox>
+
+            <!-- Create New Account Button (outlined) -->
+            <Button fx:id="btnCreateAccount" text="👤+   Create New Account" onAction="#handleToggleMode"
+                    maxWidth="Infinity" prefHeight="44.0" styleClass="login-create-btn"/>
+
+        </VBox>
+
+        <!-- Bottom Security tagline -->
+        <HBox alignment="CENTER" spacing="6.0">
+            <padding><Insets top="8.0"/></padding>
+            <Label text="🛡" style="-fx-font-size: 13px; -fx-text-fill: #0d9488;"/>
+            <Label text="Secure &amp; Reliable File Management" styleClass="login-secure-label"/>
+        </HBox>
+
+    </VBox>
+
+</HBox>

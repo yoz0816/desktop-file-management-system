@@ -1,0 +1,689 @@
+/* ===================================================================
+   Secure Multi-User File Management System - Modern Dark Design System
+   Deep Midnight Navy Palette
+   =================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #060b18;
+    -fx-text-fill: #f8fafc;
+}
+
+/* ===================================================================
+   Containers & Layout
+   =================================================================== */
+.root-container {
+    -fx-background-color: #060b18;
+}
+
+.sidebar-container {
+    -fx-background-color: #0a1224;
+    -fx-border-color: #14223d;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 14px 10px;
+}
+
+.content-container {
+    -fx-background-color: #060b18;
+    -fx-padding: 14px 20px;
+}
+
+.topbar-container {
+    -fx-background-color: #0d172e;
+    -fx-background-radius: 12px;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 16px;
+}
+
+.card-box {
+    -fx-background-color: #0d172e;
+    -fx-background-radius: 12px;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 10, 0, 0, 4);
+}
+
+/* ===================================================================
+   Typography & Labels
+   =================================================================== */
+.header-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.header-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.info-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.dim-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+.brand-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* ===================================================================
+   Sidebar Navigation Buttons
+   =================================================================== */
+.btn-nav {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.btn-nav:hover {
+    -fx-background-color: #111d38;
+    -fx-text-fill: #f8fafc;
+}
+
+.btn-nav-active {
+    -fx-background-color: #0066FF;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 102, 255, 0.45), 8, 0, 0, 0);
+}
+
+/* Navigation Section Headers */
+.nav-section-header {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+    -fx-padding: 8px 6px 2px 6px;
+    -fx-text-transform: uppercase;
+}
+
+/* ===================================================================
+   Top Right Profile Badge
+   =================================================================== */
+.top-profile-badge {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-padding: 4px 14px 4px 10px;
+    -fx-cursor: hand;
+}
+
+.top-profile-badge:hover {
+    -fx-background-color: #14223d;
+    -fx-border-color: #0088FF;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 136, 255, 0.3), 8, 0, 0, 0);
+}
+
+/* ===================================================================
+   Buttons & Actions
+   =================================================================== */
+.btn-download-action {
+    -fx-background-color: #0066FF;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 102, 255, 0.35), 6, 0, 0, 2);
+}
+.btn-download-action:hover {
+    -fx-background-color: #0052cc;
+    -fx-border-color: #60a5fa;
+}
+
+.btn-glass {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #1a2b4f;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: 500;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+}
+.btn-glass:hover {
+    -fx-background-color: #14223d;
+    -fx-border-color: #0088FF;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-clear-history {
+    -fx-background-color: #270f14;
+    -fx-border-color: #7f1d1d;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #f87171;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+}
+.btn-clear-history:hover {
+    -fx-background-color: #3f1118;
+    -fx-border-color: #ef4444;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-primary {
+    -fx-background-color: #0066FF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 14px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #38bdf8;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #0052cc;
+}
+
+.btn-secondary {
+    -fx-background-color: #0d172e;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover {
+    -fx-background-color: #14223d;
+    -fx-border-color: #38bdf8;
+}
+
+.btn-success {
+    -fx-background-color: #059669;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+.btn-success:hover {
+    -fx-background-color: #047857;
+}
+
+.btn-danger {
+    -fx-background-color: #270f14;
+    -fx-border-color: #7f1d1d;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #f87171;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 12px;
+    -fx-cursor: hand;
+}
+.btn-danger:hover {
+    -fx-background-color: #3f1118;
+    -fx-border-color: #ef4444;
+}
+
+/* Action Toolbar Buttons */
+.btn-action {
+    -fx-font-size: 12px;
+    -fx-padding: 5px 10px;
+}
+
+/* ===================================================================
+   Status / Notification Banner
+   =================================================================== */
+.status-banner-success {
+    -fx-background-color: #062a22;
+    -fx-border-color: #059669;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 16px;
+    -fx-text-fill: #10b981;
+    -fx-font-weight: 500;
+    -fx-font-size: 13px;
+}
+
+.status-banner-error {
+    -fx-background-color: #3f1118;
+    -fx-border-color: #991b1b;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 16px;
+    -fx-text-fill: #f87171;
+    -fx-font-weight: 500;
+    -fx-font-size: 13px;
+}
+
+/* ===================================================================
+   Form Inputs: TextField, PasswordField, ComboBox
+   =================================================================== */
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #0d172e;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: #0088FF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 136, 255, 0.25), 8, 0, 0, 0);
+}
+
+.combo-box .cell {
+    -fx-text-fill: #f8fafc;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #f8fafc;
+    -fx-background-color: #0d172e;
+    -fx-padding: 6px 10px;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #14223d;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #162d59;
+    -fx-text-fill: #ffffff;
+}
+
+/* ===================================================================
+   TableView Styling
+   =================================================================== */
+.table-view {
+    -fx-background-color: #0d172e;
+    -fx-background-radius: 10px;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #080f20;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #1a2b4f transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 10px 10px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #14223d transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-text-fill: #f8fafc;
+    -fx-padding: 4px 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #0a1326;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #14223d;
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #162d59;
+    -fx-text-fill: #ffffff;
+}
+
+.table-cell {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 12px;
+}
+
+/* ===================================================================
+   Action & Category Pill Badges
+   =================================================================== */
+.badge-action-downloaded {
+    -fx-background-color: #064e3b;
+    -fx-text-fill: #34d399;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-action-opened {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #60a5fa;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-action-viewed {
+    -fx-background-color: #3b0764;
+    -fx-text-fill: #c084fc;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-action-modified {
+    -fx-background-color: #451a03;
+    -fx-text-fill: #f59e0b;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-pdf {
+    -fx-background-color: #831843;
+    -fx-text-fill: #f472b6;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-docs {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #60a5fa;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-images {
+    -fx-background-color: #312e81;
+    -fx-text-fill: #818cf8;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-spreadsheets {
+    -fx-background-color: #78350f;
+    -fx-text-fill: #fbbf24;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-videos {
+    -fx-background-color: #4c1d95;
+    -fx-text-fill: #a78bfa;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-cat-other {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #94a3b8;
+    -fx-padding: 3px 12px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Role Badges */
+.role-badge-admin {
+    -fx-background-color: #581c87;
+    -fx-text-fill: #e9d5ff;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 10px;
+}
+
+.role-badge-manager {
+    -fx-background-color: #b45309;
+    -fx-text-fill: #fef3c7;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 10px;
+}
+
+.role-badge-user {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #bfdbfe;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 10px;
+}
+
+/* Stat Cards */
+.stat-card-blue {
+    -fx-background-color: #0b1a3a;
+    -fx-border-color: #1e3a8a;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+}
+
+.stat-card-green {
+    -fx-background-color: #062a22;
+    -fx-border-color: #065f46;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+}
+
+.stat-card-purple {
+    -fx-background-color: #27123d;
+    -fx-border-color: #581c87;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+}
+
+.stat-card-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #94a3b8;
+}
+
+.stat-card-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Quick Action Cards */
+.quick-action-card {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 14px 10px;
+    -fx-cursor: hand;
+}
+.quick-action-card:hover {
+    -fx-background-color: #14223d;
+    -fx-border-color: #0088FF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 136, 255, 0.3), 8, 0, 0, 0);
+}
+
+.quick-action-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Progress Bar */
+.progress-bar {
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.progress-bar .track {
+    -fx-background-color: #1a2b4f;
+    -fx-background-radius: 6px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #0088FF;
+    -fx-background-radius: 6px;
+}
+
+/* ScrollPanes Clean Viewport Fix */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #1a2b4f;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #38bdf8;
+}
+
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #1a2b4f;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #38bdf8;
+}
+
+/* Separator */
+.separator .line {
+    -fx-border-color: #1a2b4f;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Star Buttons */
+.btn-star {
+    -fx-background-color: transparent;
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 14px;
+    -fx-padding: 0 4px;
+    -fx-cursor: hand;
+}
+.btn-star:hover {
+    -fx-scale-x: 1.25;
+    -fx-scale-y: 1.25;
+}
+.btn-star-empty {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-padding: 0 4px;
+    -fx-cursor: hand;
+}
+.btn-star-empty:hover {
+    -fx-text-fill: #fbbf24;
+    -fx-scale-x: 1.25;
+    -fx-scale-y: 1.25;
+}
+
+/* Status Badge */
+.status-badge {
+    -fx-font-size: 11px;
+    -fx-text-fill: #10b981;
+    -fx-font-weight: bold;
+}
+
+/* Login Screen Styles */
+.login-root-container {
+    -fx-background-color: #060b18;
+}
+
+.login-hero-panel {
+    -fx-background-color: linear-gradient(to bottom right, #0a1224, #0f1c3a, #162d59);
+}
+
+.login-form-panel {
+    -fx-background-color: #060b18;
+}
+
+.input-icon-box {
+    -fx-background-color: #0d172e;
+    -fx-border-color: #1a2b4f;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 4px 8px;
+}
+
+.input-icon-box:focused-within {
+    -fx-border-color: #0088FF;
+    -fx-background-color: #0d172e;
+    -fx-effect: dropshadow(gaussian, rgba(0, 136, 255, 0.25), 8, 0, 0, 0);
+}
