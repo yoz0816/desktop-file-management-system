@@ -1,0 +1,63 @@
+services:
+  # =================================================================
+  # 1. Database: MySQL 8.0
+  # =================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: securefms-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-MyPassword123}
+      MYSQL_DATABASE: file_management_system
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./FileManagementSystem/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./FileManagementSystem/database/sample_data.sql:/docker-entrypoint-initdb.d/02-sample_data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-MyPassword123}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - securefms-net
+
+  # =================================================================
+  # 2. Backend Server: Spring Boot REST API & WebSocket
+  # =================================================================
+  backend:
+    build:
+      context: ./FileManagementServer
+      dockerfile: Dockerfile
+    container_name: securefms-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8443:8443"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/file_management_system?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-MyPassword123}
+      JWT_SECRET: ${JWT_SECRET:-ChangeThisToAVeryLongAndSecureRandomString_AtLeast256Bits_Production!!}
+      FILE_STORAGE_PATH: /app/storage
+      PORT: 8443
+    volumes:
+      - server-storage:/app/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8443/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - securefms-net
+
+volumes:
+  mysql-data:
+  server-storage:
+
+networks:
+  securefms-net:
+    driver: bridge
