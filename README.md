@@ -5,15 +5,6 @@
 
 ---
 
-## 📸 Screenshots
-
-| Dashboard & File Explorer | In-App File Preview |
-|:---:|:---:|
-| ![Dashboard](screenshots/dashboard.png) | ![Preview](screenshots/preview.png) |
-
-| User Authentication | Live P2P Studio / WebRTC |
-|:---:|:---:|
-| ![Login](screenshots/login.png) | ![Live Chat](screenshots/live_chat.png) |
 
 ---
 
