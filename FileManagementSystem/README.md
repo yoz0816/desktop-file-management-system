@@ -115,29 +115,29 @@ java -jar target/SecureFMS-1.0.0-all.jar
 ```
 FileManagementSystem/
 ├── database/
-│   ├── schema.sql          # Full DDL — tables, indexes, triggers
-│   ├── sample_data.sql     # Demo users, roles, files, folders
-│   └── backup.sql          # Latest backup
+│   ├── schema.sql          
+│   ├── sample_data.sql    
+│   └── backup.sql        
 ├── storage/
-│   ├── documents/          # Uploaded documents
-│   ├── images/             # Uploaded images
-│   ├── videos/             # Uploaded videos
-│   ├── pdf/                # Uploaded PDFs
-│   ├── spreadsheets/       # Uploaded spreadsheets
-│   └── other/              # Misc file uploads
+│   ├── documents/        
+│   ├── images/             
+│   ├── videos/            
+│   ├── pdf/                
+│   ├── spreadsheets/       
+│   └── other/             
 ├── src/main/java/com/filemanagement/
-│   ├── App.java            # JavaFX Application entry point
-│   ├── Main.java           # CLI launcher (module-path bypass)
-│   ├── controller/         # LoginController · DashboardController
-│   ├── dao/                # 11 DAOs (File, Folder, User, Trash, etc.)
-│   ├── database/           # DatabaseConnection · DatabaseInitializer
-│   ├── model/              # 13 entity models
-│   ├── service/            # 9 business-logic services
-│   └── util/               # PasswordUtil · FileCryptoUtil · ZipUtil
+│   ├── App.java            
+│   ├── Main.java           
+│   ├── controller/        
+│   ├── dao/               
+│   ├── database/          
+│   ├── model/             
+│   ├── service/            
+│   └── util/               
 ├── src/main/resources/
-│   ├── fxml/               # login.fxml · dashboard.fxml
-│   ├── css/                # style.css (dark theme)
-│   └── database.properties # DB connection config
+│   ├── fxml/              
+│   ├── css/                
+│   └── database.properties 
 └── pom.xml
 ```
 
