@@ -1,6 +1,5 @@
 # 🔒 SecureFMS — Secure Multi-User Desktop File Management System
 
-> Enterprise JavaFX 21 desktop application with MySQL 8.0, role-based access control, AES-256-GCM file encryption, and a full audit log.
 
 ---
 
